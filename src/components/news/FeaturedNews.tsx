@@ -1,9 +1,8 @@
-import { featuredArticle } from "@/lib/news-data";
+import type { NewsArticle } from "@/lib/news-data";
 import { ChartArt } from "./ChartArt";
 import { Link } from "@tanstack/react-router";
 
-export function FeaturedNews() {
-  const a = featuredArticle;
+export function FeaturedNews({ article: a }: { article: NewsArticle }) {
   return (
     <section className="mx-auto max-w-6xl px-4 py-8">
       <article className="group relative grid grid-cols-1 overflow-hidden rounded-2xl border border-purple-500/20 bg-[#141414] shadow-[0_0_60px_-30px_rgba(124,58,237,0.6)] md:grid-cols-5">

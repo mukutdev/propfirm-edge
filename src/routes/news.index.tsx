@@ -3,7 +3,6 @@ import { Navbar } from "@/components/home/Navbar";
 import { Footer } from "@/components/home/Footer";
 import { NewsHero } from "@/components/news/NewsHero";
 import { NewsPage } from "@/components/news/NewsPage";
-import { NewsletterCTA } from "@/components/news/NewsletterCTA";
 
 export const Route = createFileRoute("/news/")({
   head: () => ({
@@ -27,7 +26,6 @@ function NewsRoute() {
       <Navbar />
       <NewsHero />
       <NewsPage />
-      <NewsletterCTA />
       <Footer />
     </main>
   );

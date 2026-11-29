@@ -1,7 +1,8 @@
-import { propFirmNews } from "@/lib/news-data";
+import { Link } from "@tanstack/react-router";
+import type { NewsArticle } from "@/lib/news-data";
 import { ChartArt } from "./ChartArt";
 
-export function PropFirmIndustry() {
+export function PropFirmIndustry({ articles }: { articles: NewsArticle[] }) {
   return (
     <section>
       <h2 className="mb-5 inline-block font-display text-2xl font-bold text-white">
@@ -9,7 +10,7 @@ export function PropFirmIndustry() {
         <span className="mt-1 block h-0.5 w-24 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#EC4899]" />
       </h2>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-        {propFirmNews.map((a, i) => (
+        {articles.map((a, i) => (
           <article
             key={a.id}
             className="group relative flex flex-col overflow-hidden rounded-xl border border-[#222] bg-[#141414] transition-all duration-200 hover:-translate-y-1 hover:border-purple-500/40 hover:shadow-[0_10px_40px_-15px_rgba(124,58,237,0.5)]"
@@ -38,9 +39,13 @@ export function PropFirmIndustry() {
                 {a.title}
               </h3>
               <p className="line-clamp-2 text-sm text-muted-foreground">{a.excerpt}</p>
-              <a href="#" className="mt-auto inline-flex w-fit pt-2 text-sm font-semibold text-purple-400 hover:text-purple-300">
+              <Link
+                to="/news/$slug"
+                params={{ slug: a.id }}
+                className="mt-auto inline-flex w-fit pt-2 text-sm font-semibold text-purple-400 hover:text-purple-300"
+              >
                 Read more →
-              </a>
+              </Link>
             </div>
           </article>
         ))}

@@ -12,6 +12,40 @@ export type NewsArticle = {
   badge?: { label: string; color: "orange" | "green" };
 };
 
+export type NewsRange = "week" | "month" | "all";
+
+/** Calendar week starts Monday UTC; calendar month starts on the first UTC day. */
+export function isPublishedInRange(date: string, range: NewsRange, now = new Date()): boolean {
+  if (range === "all") return true;
+  const publishedMs = new Date(date).getTime();
+  if (!Number.isFinite(publishedMs) || publishedMs > now.getTime()) return false;
+
+  const startMs = range === "week"
+    ? Date.UTC(
+        now.getUTCFullYear(),
+        now.getUTCMonth(),
+        now.getUTCDate() - ((now.getUTCDay() + 6) % 7),
+      )
+    : Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1);
+
+  return publishedMs >= startMs;
+}
+
+/** Maps external market-wire headlines into the categories used by this page. */
+export function liveNewsCategory(title: string, excerpt = ""): NewsCategory {
+  const text = `${title} ${excerpt}`.toLowerCase();
+  if (/prop firm|funded trader|fundednext|tradeify|tradeday|apex trader|myfundedfutures|take profit trader/.test(text)) {
+    return "Prop Firms";
+  }
+  if (/federal reserve|\bfed\b|inflation|\bcpi\b|payrolls|jobs report|interest rate|central bank|\bgdp\b|economic/.test(text)) {
+    return "Economic Events";
+  }
+  if (/futures|crude oil|natural gas|\bgold\b|\bsilver\b|\bcopper\b|\bcorn\b|\bwheat\b|soybean|treasury bond/.test(text)) {
+    return "Futures";
+  }
+  return "Stocks";
+}
+
 export const breakingHeadlines: string[] = [
   "Apex Trader Funding raises max funding to $300K across all plans",
   "FundedNext Futures launches 1-step evaluation for futures traders",
@@ -78,14 +112,14 @@ export const topStories: NewsArticle[] = [
 ];
 
 export const latestUpdates: NewsArticle[] = [
-  { id: "l1", title: "Crude oil drops 1.2% as OPEC+ signals output hike", excerpt: "", category: "Futures", author: "", date: "", timeAgo: "32m ago" },
-  { id: "l2", title: "Micro E-mini volume hits record session", excerpt: "", category: "Futures", author: "", date: "", timeAgo: "1h ago" },
-  { id: "l3", title: "Take Profit Trader updates consistency rule", excerpt: "", category: "Prop Firms", author: "", date: "", timeAgo: "2h ago" },
-  { id: "l4", title: "S&P 500 closes at fresh record — 7th straight green day", excerpt: "", category: "Stocks", author: "", date: "", timeAgo: "3h ago" },
-  { id: "l5", title: "Natural gas futures jump on colder forecasts", excerpt: "", category: "Futures", author: "", date: "", timeAgo: "4h ago" },
-  { id: "l6", title: "US Non-Farm Payrolls preview: what to expect Friday", excerpt: "", category: "Economic Events", author: "", date: "", timeAgo: "5h ago" },
-  { id: "l7", title: "Legends Trading announces Pro Trader scaling plan", excerpt: "", category: "Prop Firms", author: "", date: "", timeAgo: "7h ago" },
-  { id: "l8", title: "Gold futures extend gains into weekly close", excerpt: "", category: "Futures", author: "", date: "", timeAgo: "9h ago" },
+  { id: "l1", title: "Crude oil drops 1.2% as OPEC+ signals output hike", excerpt: "", category: "Futures", author: "", date: "June 4, 2026", timeAgo: "32m ago" },
+  { id: "l2", title: "Micro E-mini volume hits record session", excerpt: "", category: "Futures", author: "", date: "June 4, 2026", timeAgo: "1h ago" },
+  { id: "l3", title: "Take Profit Trader updates consistency rule", excerpt: "", category: "Prop Firms", author: "", date: "June 4, 2026", timeAgo: "2h ago" },
+  { id: "l4", title: "S&P 500 closes at fresh record — 7th straight green day", excerpt: "", category: "Stocks", author: "", date: "June 4, 2026", timeAgo: "3h ago" },
+  { id: "l5", title: "Natural gas futures jump on colder forecasts", excerpt: "", category: "Futures", author: "", date: "June 4, 2026", timeAgo: "4h ago" },
+  { id: "l6", title: "US Non-Farm Payrolls preview: what to expect Friday", excerpt: "", category: "Economic Events", author: "", date: "June 4, 2026", timeAgo: "5h ago" },
+  { id: "l7", title: "Legends Trading announces Pro Trader scaling plan", excerpt: "", category: "Prop Firms", author: "", date: "June 4, 2026", timeAgo: "7h ago" },
+  { id: "l8", title: "Gold futures extend gains into weekly close", excerpt: "", category: "Futures", author: "", date: "June 4, 2026", timeAgo: "9h ago" },
 ];
 
 export const propFirmNews: NewsArticle[] = [

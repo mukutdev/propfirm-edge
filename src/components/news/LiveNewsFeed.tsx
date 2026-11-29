@@ -1,10 +1,30 @@
+import { useMemo } from "react";
 import { Link } from "@tanstack/react-router";
 import { Radio, ExternalLink } from "lucide-react";
 import { useLiveNews } from "@/hooks/use-live-news";
+import {
+  isPublishedInRange,
+  liveNewsCategory,
+  type NewsCategory,
+  type NewsRange,
+} from "@/lib/news-data";
 
-export function LiveNewsFeed() {
+type Props = {
+  active: "All" | NewsCategory;
+  range: NewsRange;
+};
+
+export function LiveNewsFeed({ active, range }: Props) {
   const { articles, loading, error } = useLiveNews();
-  const items = articles.slice(0, 12);
+  const items = useMemo(
+    () => articles
+      .map((article) => ({ ...article, newsCategory: liveNewsCategory(article.title, article.excerpt) }))
+      .filter((article) =>
+        (active === "All" || article.newsCategory === active) && isPublishedInRange(article.pubDate, range),
+      )
+      .slice(0, 12),
+    [active, articles, range],
+  );
 
   return (
     <section aria-label="Live news wire">
@@ -21,7 +41,7 @@ export function LiveNewsFeed() {
         </span>
       </div>
 
-      {error && items.length === 0 && (
+      {error && articles.length === 0 && (
         <p className="rounded-lg border border-[#222] bg-[#141414] p-4 text-sm text-[#888]">
           The live wire is unavailable right now. Curated coverage below is unaffected.
         </p>
@@ -38,7 +58,7 @@ export function LiveNewsFeed() {
           : items.map((a) => (
               <article key={a.slug} className="group p-4 transition-colors hover:bg-[#181818]">
                 <div className="flex items-center gap-2 text-[10px] uppercase tracking-wider">
-                  <span className="rounded-full border border-[#7c3aed]/40 px-2 py-0.5 text-[#c4a8ff]">{a.category}</span>
+                  <span className="rounded-full border border-[#7c3aed]/40 px-2 py-0.5 text-[#c4a8ff]">{a.newsCategory}</span>
                   <span className="text-[#777]">{a.source}</span>
                   <span className="text-[#555]">·</span>
                   <span className="text-[#777]">{a.timeAgo}</span>
@@ -61,6 +81,9 @@ export function LiveNewsFeed() {
                 </a>
               </article>
             ))}
+        {!loading && items.length === 0 && articles.length > 0 && (
+          <p role="status" className="p-4 text-sm text-[#888]">No live-wire articles match these filters.</p>
+        )}
       </div>
     </section>
   );

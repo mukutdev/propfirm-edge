@@ -50,6 +50,7 @@ export function LatestUpdates({ items }: { items: NewsArticle[] }) {
       {limit < items.length && (
         <div className="mt-5 flex justify-center">
           <button
+            type="button"
             onClick={() => setLimit((l) => l + 4)}
             className="rounded-full bg-gradient-to-r from-[#7C3AED] to-[#EC4899] p-[1px] text-sm font-semibold"
           >
