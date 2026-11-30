@@ -100,7 +100,7 @@ HOMEPAGE SECTIONS — BUILD ALL OF THESE:
 
 - 4 stats with large numbers and small labels:
 
-  "12+ Prop Firms Reviewed"
+  "Prop Firms Reviewed" (count pulled live from the prop_firms table, active firms only)
 
   "10+ Years Trading Experience"  
 
