@@ -12,9 +12,6 @@ export function CompareHero() {
         <h1 className="font-display font-bold text-4xl md:text-6xl tracking-tight">
           Compare Prop Firms <span className="text-gradient">Side by Side</span>
         </h1>
-        <p className="mt-4 text-[#888] text-base md:text-lg max-w-2xl">
-          Real evaluation rules, real payout terms — no guesswork before you commit capital.
-        </p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#2a2a2a] text-xs text-[#888]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#00d97e] animate-pulse" /> Updated January 2025
