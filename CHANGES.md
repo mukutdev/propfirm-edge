@@ -63,3 +63,16 @@ titles, "Real accounts, real drawdown…"). Same design, now real data:
 - `src/components/home/YoutubeLive.tsx`: latest video thumbnail + title/date/views; click plays it
   inline (youtube-nocookie). Next 3 videos listed on the right, click to switch. Subscribe button
   opens the subscribe prompt. If the feed fails, the player falls back to the channel uploads playlist.
+
+## 2026-12-04 — Firm review pages: removed template content, verified data only
+The rules table, pricing table, payout section, overview, pros/cons, "best for", verdict and
+final recommendation were template text generated from a few fields (same numbers for every
+firm, e.g. "6% profit target", "3% daily loss"; prices calculated from the monthly fee). Not
+from the firms' websites. Removed.
+- `src/components/firm/FirmReview.tsx`: rewritten. Shows header (logo, Trustpilot, codes, Visit,
+  View on Trustpilot), Key Facts (Trustpilot, max funded accounts, discount, platforms, codes),
+  Rules & Pricing card sending visitors to the firm's official site, trader reviews, alternatives
+  (name + Trustpilot only). Affiliate note next to Visit buttons.
+- `src/lib/firms.functions.ts` + `src/lib/firm-detail-data.ts`: page now also loads `max_accounts`.
+- `src/routes/reviews.$slug.tsx`: page title/description no longer mention unverified drawdown/split/payout.
+- The template builder in `firm-detail-data.ts` is untouched (no longer displayed).

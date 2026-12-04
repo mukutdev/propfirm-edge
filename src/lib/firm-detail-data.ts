@@ -10,6 +10,7 @@ export type FirmRow = {
   name: string;
   trustpilot_score: number | null;
   trustpilot_updated_at: string | null;
+  max_accounts: number | null;
   recommended: string;
   verdict: string;
   max_account: string;
@@ -43,6 +44,7 @@ export type FirmDetail = {
   tagline: string;
   trustpilotScore: number | null;
   trustpilotUpdatedAt: string | null;
+  maxAccounts: number | null;
   lastUpdated: string;
   recommended: string;
   verdict: string;
@@ -123,6 +125,7 @@ export function buildFirmDetail(row: FirmRow, alternatives: FirmAlternative[] = 
     tagline: `${row.evaluation_type} evaluation · ${dd.toLowerCase()} drawdown · ${row.profit_split} split — reviewed against live order flow`,
     trustpilotScore: row.trustpilot_score == null ? null : Number(row.trustpilot_score),
     trustpilotUpdatedAt: row.trustpilot_updated_at,
+    maxAccounts: row.max_accounts == null ? null : Number(row.max_accounts),
     lastUpdated: monthName(row.updated_at),
     recommended: row.recommended,
     verdict: row.verdict,

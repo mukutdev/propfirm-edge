@@ -21,9 +21,13 @@ export const Route = createFileRoute("/reviews/$slug")({
     if (!loaderData) {
       return { meta: [{ title: "Firm review unavailable — Trading With Prop Firms" }, { name: "robots", content: "noindex" }] };
     }
-    const { firm, averageRating, reviewCount } = loaderData;
-    const title = `${firm.name} Review (${new Date().getFullYear()}) — Evaluation, Drawdown & Payouts`;
-    const description = `${firm.name}: ${firm.stats.drawdownType} drawdown, ${firm.stats.profitSplit} split, ${firm.stats.payoutFrequency} payouts, up to ${firm.stats.maxAccount} allocation.${reviewCount ? ` ${reviewCount} trader reviews averaging ${averageRating}/5.` : ""}`;
+    const { firm, reviewCount } = loaderData;
+    const title = `${firm.name} — Trustpilot Rating, Discount Codes & Platforms`;
+    const facts = [
+      firm.trustpilotScore != null ? `rated ${firm.trustpilotScore.toFixed(1)}/5 on Trustpilot` : "",
+      firm.platforms.length ? `trades on ${firm.platforms.join(", ")}` : "",
+    ].filter(Boolean).join(", ");
+    const description = `${firm.name}${facts ? `: ${facts}` : ""}. Current discount codes and a link to the firm's official rules.${reviewCount ? ` ${reviewCount} trader reviews.` : ""}`;
     return {
       meta: [
         { title },
