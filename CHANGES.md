@@ -21,3 +21,11 @@ used a hardcoded firm list, and the selection was lost when going to the Compare
   `/compare?firms=<ids>#custom-compare`.
 - `src/components/compare/CustomCompare.tsx`: reads `?firms=` on load, preselects those firms
   and builds the matchup automatically; its dropdowns also get the dark menu.
+
+## 2026-12-04 — Full legal pages (replacing placeholders)
+- `src/components/legal/LegalPage.tsx`: removed "Placeholder" label; added "Last updated" date,
+  links between the four legal pages, section/list helpers and a contact line.
+- `src/routes/affiliate-disclaimer.tsx`, `privacy.tsx`, `terms.tsx`, `risk-disclosure.tsx`: full text.
+  Written to match how the site actually works (Trustpilot-only ratings, temporary codes,
+  Supabase reviews, TradingView/YouTube/Google embeds). No governing-law/country clause —
+  needs the owner's country/business details. Not reviewed by a lawyer.
