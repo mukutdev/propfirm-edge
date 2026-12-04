@@ -94,17 +94,23 @@ export function ComparisonTable() {
                 </div>
               </dl>
 
-              <Link
-                to="/reviews/$slug"
-                params={{ slug: slugify(r.firm) }}
-                className={`mt-4 block rounded-full py-2 text-center text-xs font-semibold transition-colors ${
+              {(() => {
+                const cls = `mt-4 block rounded-full py-2 text-center text-xs font-semibold transition-colors ${
                   i === 0
                     ? "bg-gradient-brand text-white"
                     : "border border-[#2a2a2a] text-white/85 hover:border-[#7c3aed]"
-                }`}
-              >
-                Read Review
-              </Link>
+                }`;
+                const tpUrl = live.get(r.firm)?.trustpilotUrl;
+                return tpUrl ? (
+                  <a href={tpUrl} target="_blank" rel="noopener noreferrer" className={cls}>
+                    Trustpilot Reviews ↗
+                  </a>
+                ) : (
+                  <Link to="/reviews/$slug" params={{ slug: slugify(r.firm) }} className={cls}>
+                    View Firm
+                  </Link>
+                );
+              })()}
             </div>
           ))}
         </div>

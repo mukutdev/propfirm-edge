@@ -14,6 +14,7 @@ export type CouponRow = {
   challengeFee: string;
   assets: string[];
   affiliateUrl: string;
+  trustpilotUrl: string;
   logo: string;
 };
 
@@ -30,7 +31,7 @@ export const listCoupons = createServerFn({ method: "GET" }).handler(async (): P
   const { data, error } = await supabase
     .from("prop_firms")
     .select(
-      "id, slug, name, promo_codes, promo_discount, deal_type, promo_expiry, challenge_fee, assets, affiliate_url",
+      "id, slug, name, promo_codes, promo_discount, deal_type, promo_expiry, challenge_fee, assets, affiliate_url, trustpilot_url",
     )
     .eq("is_active", true)
     .order("promo_discount", { ascending: false });
@@ -58,6 +59,7 @@ export const listCoupons = createServerFn({ method: "GET" }).handler(async (): P
       challengeFee: String(row["challenge_fee"] ?? ""),
       assets: (row["assets"] as string[] | null) ?? [],
       affiliateUrl: String(row["affiliate_url"] ?? ""),
+      trustpilotUrl: row["trustpilot_url"] ? String(row["trustpilot_url"]) : "",
       logo: host ? `https://www.google.com/s2/favicons?sz=128&domain=${host}` : "",
     };
   });

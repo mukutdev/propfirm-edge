@@ -103,7 +103,11 @@ function CouponCard({ row }: { row: CouponRow }) {
           <span className={isExpiringSoon(row) ? "text-secondary animate-pulse" : "text-muted-foreground"}>
             ⏳ {row.expiry ? `Expires ${expiryLabel(row)}` : "No set expiry"}
           </span>
-          <a href={`/reviews/${row.slug}`} className="text-primary hover:text-foreground font-semibold">Read review →</a>
+          {row.trustpilotUrl ? (
+            <a href={row.trustpilotUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:text-foreground font-semibold">Trustpilot reviews ↗</a>
+          ) : (
+            <a href={`/reviews/${row.slug}`} className="text-primary hover:text-foreground font-semibold">View firm →</a>
+          )}
         </div>
 
         <a

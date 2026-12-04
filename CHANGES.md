@@ -76,3 +76,12 @@ from the firms' websites. Removed.
 - `src/lib/firms.functions.ts` + `src/lib/firm-detail-data.ts`: page now also loads `max_accounts`.
 - `src/routes/reviews.$slug.tsx`: page title/description no longer mention unverified drawdown/split/payout.
 - The template builder in `firm-detail-data.ts` is untouched (no longer displayed).
+
+## 2026-12-04 — "Read Review" buttons now open Trustpilot (new tab)
+Owner's request: reviews should come from Trustpilot. Buttons renamed "Trustpilot Reviews ↗" and open
+the firm's Trustpilot page in a new tab (site stays open behind it, so codes/Visit stay one click away).
+If a firm has no Trustpilot URL, the button falls back to "View Firm" (firm page).
+The firm name and logo on cards now link to the firm page (codes, key facts, official rules link).
+- `src/components/reviews/ReviewsDirectory.tsx` (grid + list cards)
+- `src/components/home/ComparisonTable.tsx` (home top-3 cards)
+- `src/components/coupons/CouponsDirectory.tsx` + `src/lib/coupons.functions.ts` (loads trustpilot_url)

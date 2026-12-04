@@ -26,6 +26,20 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
+/** Opens the firm's Trustpilot page in a new tab (site stays open behind it). Falls back to the firm page. */
+function TrustpilotButton({ firm, className }: { firm: CompareFirmRow; className: string }) {
+  if (!firm.trustpilotUrl) {
+    return (
+      <Link to="/reviews/$slug" params={{ slug: firm.slug }} className={className}>View Firm</Link>
+    );
+  }
+  return (
+    <a href={firm.trustpilotUrl} target="_blank" rel="noopener noreferrer" className={className}>
+      Trustpilot Reviews ↗
+    </a>
+  );
+}
+
 function CompareToggle({ checked, onToggle, name }: { checked: boolean; onToggle: () => void; name: string }) {
   return (
     <button
@@ -44,9 +58,13 @@ function GridCard({ firm, checked, onToggle }: { firm: CompareFirmRow; checked: 
   return (
     <article className="card-surface flex flex-col gap-5 p-6">
       <div className="flex items-start gap-3">
-        <FirmLogo firm={firm} size={48} />
+        <Link to="/reviews/$slug" params={{ slug: firm.slug }} aria-label={`${firm.name} details`}>
+          <FirmLogo firm={firm} size={48} />
+        </Link>
         <div className="min-w-0 flex-1">
-          <h3 className="font-display text-lg font-bold leading-tight">{firm.name}</h3>
+          <h3 className="font-display text-lg font-bold leading-tight">
+            <Link to="/reviews/$slug" params={{ slug: firm.slug }} className="hover:text-[#c4a8ff] transition-colors">{firm.name}</Link>
+          </h3>
           <div className="mt-1.5"><RatingStars firm={firm} /></div>
         </div>
         <CompareToggle checked={checked} onToggle={onToggle} name={firm.name} />
@@ -64,7 +82,7 @@ function GridCard({ firm, checked, onToggle }: { firm: CompareFirmRow; checked: 
       </div>
 
       <div className="mt-auto flex items-center gap-2">
-        <Link to="/reviews/$slug" params={{ slug: firm.slug }} className="btn-ghost flex-1 py-2.5 text-center text-sm">Read Review</Link>
+        <TrustpilotButton firm={firm} className="btn-ghost flex-1 py-2.5 text-center text-sm" />
         <VisitButton firm={firm} />
       </div>
     </article>
@@ -76,9 +94,13 @@ function ListCard({ firm, checked, onToggle }: { firm: CompareFirmRow; checked: 
     <article className="card-surface flex flex-col gap-4 p-5 md:flex-row md:items-center">
       <div className="flex min-w-0 items-center gap-3 md:w-72">
         <CompareToggle checked={checked} onToggle={onToggle} name={firm.name} />
-        <FirmLogo firm={firm} size={48} />
+        <Link to="/reviews/$slug" params={{ slug: firm.slug }} aria-label={`${firm.name} details`}>
+          <FirmLogo firm={firm} size={48} />
+        </Link>
         <div className="min-w-0">
-          <h3 className="font-display font-bold">{firm.name}</h3>
+          <h3 className="font-display font-bold">
+            <Link to="/reviews/$slug" params={{ slug: firm.slug }} className="hover:text-[#c4a8ff] transition-colors">{firm.name}</Link>
+          </h3>
           <RatingStars firm={firm} />
         </div>
       </div>
@@ -89,7 +111,7 @@ function ListCard({ firm, checked, onToggle }: { firm: CompareFirmRow; checked: 
       </div>
       <CodeCell codes={firm.promoCodes} />
       <div className="flex items-center gap-2">
-        <Link to="/reviews/$slug" params={{ slug: firm.slug }} className="btn-ghost px-4 py-2 text-xs">Read Review</Link>
+        <TrustpilotButton firm={firm} className="btn-ghost px-4 py-2 text-xs" />
         <VisitButton firm={firm} />
       </div>
     </article>
