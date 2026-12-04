@@ -47,3 +47,10 @@ The header badge always showed a green "Live". It now shows "Futures Open" (gree
 Both now use the live count of active firms (same as the stats strip, currently 9).
 "Firms tested live" relabelled "Prop firms compared" (owner doesn't rate/test firms herself).
 - `src/components/home/WhyTrustUs.tsx`, `src/components/home/Hero.tsx`
+
+## 2026-12-04 — Discord hidden (no Discord for now)
+- `src/routes/index.tsx`: removed the Discord section from the home page
+  (component `DiscordCTA.tsx` kept, just not used — re-add `<DiscordCTA />` to bring it back).
+- `src/components/about/Founder.tsx`: social buttons without a real link (Discord, Twitter/X) are hidden.
+- `src/components/home/ComingSoon.tsx`: removed Discord and Twitter/X links (they pointed to generic
+  discord.com / twitter.com).

@@ -48,7 +48,10 @@ export function Founder() {
               { Icon: TikTokIcon, label: "TikTok", href: TIKTOK_URL },
               { Icon: Twitter, label: "Twitter", href: "" },
               { Icon: MessageCircle, label: "Discord", href: "" },
-            ].map(({ Icon, label, href }) => (
+            ]
+              // Hide socials without a real link yet (Twitter/X, Discord)
+              .filter(({ href }) => Boolean(href))
+              .map(({ Icon, label, href }) => (
               <a
                 key={label}
                 href={href || "#"}

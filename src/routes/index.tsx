@@ -8,7 +8,6 @@ import { ComparisonTable } from "@/components/home/ComparisonTable";
 import { MarketNews } from "@/components/home/MarketNews";
 import { CouponsBanner } from "@/components/home/CouponsBanner";
 import { WhyTrustUs } from "@/components/home/WhyTrustUs";
-import { DiscordCTA } from "@/components/home/DiscordCTA";
 import { LiveMarketWatch } from "@/components/home/LiveMarketWatch";
 import { TraderReviews } from "@/components/home/TraderReviews";
 import { YoutubeLive } from "@/components/home/YoutubeLive";
@@ -42,7 +41,6 @@ function Index() {
       <CouponsBanner />
       <WhyTrustUs />
       <YoutubeLive />
-      <DiscordCTA />
       <Footer />
     </main>
   );
