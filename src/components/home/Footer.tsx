@@ -14,7 +14,6 @@ const cols: { title: string; items: { label: string; to: string }[] }[] = [
       { label: "News", to: "/news" },
       { label: "Position Calculator", to: "/tools/position-calculator" },
       { label: "Coupons", to: "/coupons" },
-      { label: "Blog", to: "/blog" },
       { label: "About", to: "/about" },
       { label: "Contact", to: "/contact" },
     ],

@@ -12,6 +12,7 @@ export const Route = createFileRoute("/blog/")({
       { property: "og:title", content: "Trading Education & Prop Firm Guides" },
       { property: "og:description", content: "Long-form guides on prop trading, futures, risk and psychology." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/blog" },
     ],
     links: [{ rel: "canonical", href: "/blog" }],

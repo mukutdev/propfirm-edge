@@ -218,13 +218,6 @@ export function ReviewsDirectory() {
 
         <aside className="sticky top-36 hidden w-[300px] shrink-0 flex-col gap-6 self-start lg:flex">
           <FeaturedDeal firm={featured} />
-          <div className="card-surface p-6">
-            <h3 className="font-display text-base font-bold">New to Prop Firms?</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Learn how funded trading works, what evaluations look for, and how payouts reach your bank.
-            </p>
-            <Link to="/blog" className="mt-3 inline-block text-sm font-semibold text-primary hover:text-foreground">Read the guides →</Link>
-          </div>
         </aside>
       </section>
 
