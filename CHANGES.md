@@ -1,0 +1,13 @@
+# Change log (manual edits outside Lovable)
+
+Each entry lists the date, what changed and why. Before the first manual change, the
+state was tagged `backup-2026-12-04` (commit 80a213b). To undo everything since then:
+`git revert <commit>` for one change, or reset `main` to that tag.
+
+## 2026-12-04 — Remove per-firm market/instrument lists
+Client request (Ashley): the instrument lists (NQ, ES, CL, GC…) were unverified and
+made it look like those were the only markets each firm allows.
+- `src/components/reviews/ReviewsDirectory.tsx`: removed the "Markets" row from review cards.
+- `src/components/firm/FirmReview.tsx`: removed the "Instruments" stat tile and the
+  "Supported Instruments" block; section renamed to "Trading Platforms"; stats grid set to 5 columns on desktop.
+- Data in Supabase is untouched (instrument fields still exist, just not displayed).

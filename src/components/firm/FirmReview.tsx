@@ -151,10 +151,9 @@ function StatsGrid({ firm }: { firm: FirmDetail }) {
     { label: "Evaluation Cost", value: firm.stats.challengeFee },
     { label: "Drawdown Type", value: firm.stats.drawdownType },
     { label: "Payout Frequency", value: firm.stats.payoutFrequency },
-    { label: "Instruments", value: firm.stats.instruments },
   ];
   return (
-    <section className="max-w-7xl mx-auto px-6 mt-8 grid grid-cols-2 md:grid-cols-3 gap-4">
+    <section className="max-w-7xl mx-auto px-6 mt-8 grid grid-cols-2 md:grid-cols-5 gap-4">
       {items.map((s) => (
         <div key={s.label} className="card-surface p-5">
           <div className={`font-display font-bold text-2xl md:text-3xl ${s.highlight ? "text-gradient" : "text-white"}`}>{s.value}</div>
@@ -274,21 +273,12 @@ function Payout({ firm }: { firm: FirmDetail }) {
 function Platforms({ firm }: { firm: FirmDetail }) {
   return (
     <section className="space-y-6">
-      <SectionHeading id="platforms">Platforms & Instruments</SectionHeading>
+      <SectionHeading id="platforms">Trading Platforms</SectionHeading>
       <div className="card-surface p-7 space-y-6">
         <div>
-          <div className="text-xs uppercase tracking-wider text-[#888] mb-3 font-semibold">Trading Platforms</div>
           <div className="flex flex-wrap gap-2">
             {firm.platforms.map((p) => (
               <span key={p} className="text-sm px-4 py-2 rounded-lg bg-[#1f1f1f] border border-[#2a2a2a] text-white/90 font-medium">{p}</span>
-            ))}
-          </div>
-        </div>
-        <div>
-          <div className="text-xs uppercase tracking-wider text-[#888] mb-3 font-semibold">Supported Instruments</div>
-          <div className="flex flex-wrap gap-2">
-            {firm.instruments.map((i) => (
-              <span key={i} className="text-xs uppercase tracking-wider px-3 py-1.5 rounded-md bg-[#222] text-[#aaa]">{i}</span>
             ))}
           </div>
         </div>

@@ -26,16 +26,6 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Markets({ firm }: { firm: CompareFirmRow }) {
-  if (!firm.instrumentList.length) return null;
-  return (
-    <div>
-      <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Markets</div>
-      <div className="mt-1 text-sm text-muted-foreground">{firm.instrumentList.join(", ")}</div>
-    </div>
-  );
-}
-
 function CompareToggle({ checked, onToggle, name }: { checked: boolean; onToggle: () => void; name: string }) {
   return (
     <button
@@ -72,8 +62,6 @@ function GridCard({ firm, checked, onToggle }: { firm: CompareFirmRow; checked: 
         <div className="mb-1.5 text-[10px] uppercase tracking-wider text-muted-foreground">Code</div>
         <CodeCell codes={firm.promoCodes} />
       </div>
-
-      <Markets firm={firm} />
 
       <div className="mt-auto flex items-center gap-2">
         <Link to="/reviews/$slug" params={{ slug: firm.slug }} className="btn-ghost flex-1 py-2.5 text-center text-sm">Read Review</Link>
