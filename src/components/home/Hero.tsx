@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { TradingViewWidget } from "./TradingViewWidget";
 import { CountUp } from "./CountUp";
+import { useFirmCount } from "@/hooks/use-firm-count";
 
 const heroOverviewTabs = [
   {
@@ -16,6 +17,7 @@ const heroOverviewTabs = [
 ];
 
 export function Hero() {
+  const firmCount = useFirmCount();
   return (
     <section
       className="relative flex flex-col justify-center overflow-hidden pt-28 pb-14 md:pb-16"
@@ -76,7 +78,7 @@ export function Hero() {
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-[#8d8d8d]">
           <span>
-            <span className="text-white font-semibold"><CountUp to={12} suffix="+" /></span> Firms Tracked
+            <span className="text-white font-semibold"><CountUp key={firmCount} to={firmCount} /></span> Firms Tracked
           </span>
           <span className="hidden sm:inline text-[#333]">|</span>
           <span>

@@ -1,4 +1,5 @@
 import { useReveal } from "@/hooks/use-reveal";
+import { useFirmCount } from "@/hooks/use-firm-count";
 
 const items = [
   {
@@ -25,6 +26,7 @@ const items = [
 
 export function WhyTrustUs() {
   const ref = useReveal<HTMLDivElement>();
+  const firmCount = useFirmCount();
   return (
     <section className="py-14 md:py-20" aria-label="Why trust us">
       <div ref={ref} className="reveal max-w-7xl mx-auto px-6">
@@ -42,8 +44,8 @@ export function WhyTrustUs() {
             </p>
             <div className="mt-7 flex gap-8">
               <div>
-                <p className="font-display font-bold text-3xl text-gradient">11</p>
-                <p className="text-xs text-[#888] mt-1">Firms tested live</p>
+                <p className="font-display font-bold text-3xl text-gradient">{firmCount}</p>
+                <p className="text-xs text-[#888] mt-1">Prop firms compared</p>
               </div>
               <div>
                 <p className="font-display font-bold text-3xl text-gradient">$0</p>

@@ -41,3 +41,9 @@ The header badge always showed a green "Live". It now shows "Futures Open" (gree
 - Risk Disclosure: general advice warning; states no AFSL / no personal advice.
 - Privacy: overseas providers note; Australian Privacy Principles + OAIC complaint route.
 - Terms: Australian Consumer Law carve-out; governed by Australian law.
+
+## 2026-12-04 — Home page firm counts use the live number
+"Why Trust Us" showed a hardcoded "11 Firms tested live" and the hero showed "12+ Firms Tracked".
+Both now use the live count of active firms (same as the stats strip, currently 9).
+"Firms tested live" relabelled "Prop firms compared" (owner doesn't rate/test firms herself).
+- `src/components/home/WhyTrustUs.tsx`, `src/components/home/Hero.tsx`
