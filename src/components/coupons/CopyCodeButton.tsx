@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function CopyCodeButton({
   code,
@@ -26,12 +27,12 @@ export function CopyCodeButton({
       : `btn-ghost ${size === "lg" ? "text-base py-3 px-6" : "text-xs py-2 px-3.5"}`;
 
   return (
-    <button
+    <Button variant="ghost"
       onClick={copy}
-      className={`${cls} transition-all ${copied ? "!bg-[#00d97e] !text-black !border-transparent !shadow-none" : ""}`}
+      className={`${cls} transition-all ${copied ? "!bg-positive !text-background !border-transparent !shadow-none" : ""}`}
     >
       {copied ? <Check size={14} /> : <Copy size={14} />}
       {copied ? "Copied!" : "Copy Code"}
-    </button>
+    </Button>
   );
 }

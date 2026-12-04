@@ -1,34 +1,25 @@
 export function CouponsHero() {
   return (
-    <section className="relative pt-40 pb-24 overflow-hidden border-b border-[#222]">
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(50% 45% at 50% 30%, rgba(236,72,153,0.45), transparent 70%), radial-gradient(35% 30% at 70% 60%, rgba(236,72,153,0.25), transparent 75%)",
-          filter: "blur(20px)",
-        }}
-      />
-      <div className="grid-lines" />
+    <section className="relative pt-36 pb-16 overflow-hidden border-b border-border">
       <div className="relative max-w-7xl mx-auto px-6">
-        <nav className="text-xs text-[#888] mb-6" aria-label="Breadcrumb">
-          <a href="/" className="hover:text-white">Home</a>
-          <span className="mx-2 text-[#444]">/</span>
-          <span className="text-white/80">Coupons</span>
+        <nav className="text-xs text-muted-foreground mb-6" aria-label="Breadcrumb">
+          <a href="/" className="hover:text-foreground">Home</a>
+          <span className="mx-2 text-muted-foreground">/</span>
+          <span className="text-foreground/80">Coupons</span>
         </nav>
-        <h1 className="font-display font-bold text-4xl md:text-6xl tracking-tight">
+        <h1 className="font-display font-bold text-4xl md:text-6xl tracking-normal">
           Prop Firm <span className="text-gradient">Discount Codes</span>
         </h1>
-        <p className="mt-4 text-[#888] text-base md:text-lg max-w-2xl">
+        <p className="mt-4 text-muted-foreground text-base md:text-lg max-w-2xl">
           Verified codes, checked regularly. No expired promo pages wasting your time.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#2a2a2a] text-xs text-white/90">
-            <span className="text-[#00d97e]">✓</span> Verified & Working Codes
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border text-xs text-foreground/90">
+            <span className="text-positive">✓</span> Verified & Working Codes
           </span>
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#2a2a2a] text-xs text-white/90">
-            <span className="text-[#00d97e]">✓</span> Updated Weekly
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border text-xs text-foreground/90">
+            <span className="text-positive">✓</span> Updated Weekly
           </span>
         </div>
       </div>

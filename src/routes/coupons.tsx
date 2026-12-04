@@ -15,6 +15,7 @@ export const Route = createFileRoute("/coupons")({
       { property: "og:title", content: "Prop Firm Discount Codes & Coupons" },
       { property: "og:description", content: "Verified discount codes for every major prop firm. Updated weekly." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CouponsPage,
