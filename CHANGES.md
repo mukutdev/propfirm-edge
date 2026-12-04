@@ -1,8 +1,8 @@
 # Change log (manual edits outside Lovable)
 
 Each entry lists the date, what changed and why. Before the first manual change, the
-state was tagged `backup-2026-12-04` (commit 80a213b). To undo everything since then:
-`git revert <commit>` for one change, or reset `main` to that tag.
+state was saved as the branch `backup-2026-12-04` (commit 80a213b). To undo everything since then:
+`git revert <commit>` for one change, or reset `main` to that branch.
 
 ## 2026-12-04 — Remove per-firm market/instrument lists
 Client request (Ashley): the instrument lists (NQ, ES, CL, GC…) were unverified and
