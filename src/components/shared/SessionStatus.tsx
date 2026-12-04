@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { sessions, sessionState } from "@/lib/sessions";
+import { sessions, sessionState, cmeGlobexState } from "@/lib/sessions";
 
 /** Ticks a Date every 30s, null until mounted (SSR-safe). */
 export function useNow() {
@@ -33,6 +33,8 @@ function Dot({ open }: { open: boolean }) {
 export function SessionStrip() {
   const rows = useSessionStates();
   const openCount = rows.filter((r) => r.isOpen).length;
+  const now = useNow();
+  const cme = now ? cmeGlobexState(now) : null;
 
   return (
     <div className="border-b border-[#1b1b1b] bg-[#0b0b0b]/80">
@@ -51,13 +53,22 @@ export function SessionStrip() {
           <Dot open={openCount > 0} />
           {openCount} Open
         </span>
-        <span className="ml-auto hidden items-center gap-1.5 text-[#5cf3ad] md:flex">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00d97e] opacity-70" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#00d97e]" />
+        {cme && (
+          <span
+            title={cme.reason}
+            className={`ml-auto hidden items-center gap-1.5 md:flex ${cme.isOpen ? "text-[#5cf3ad]" : "text-[#ff6b81]"}`}
+          >
+            {cme.isOpen ? (
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00d97e] opacity-70" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#00d97e]" />
+              </span>
+            ) : (
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ff3b5c]" />
+            )}
+            {cme.isOpen ? "Futures Open" : "Futures Closed"}
           </span>
-          Live
-        </span>
+        )}
       </div>
     </div>
   );

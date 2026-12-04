@@ -73,6 +73,11 @@ function PrivacyPolicy() {
         />
         <p>Each of these services has its own privacy policy. We encourage you to read them.</p>
         <p>
+          Some of these providers store or process information outside Australia, including in the United States and
+          other countries. By using the site you understand that your information may be handled overseas by these
+          providers.
+        </p>
+        <p>
           When you click a link to a prop firm, you leave our site and that firm's own privacy policy applies. If you
           use an affiliate link or code, the firm may tell us that a sale came from this site, but it does not share
           your personal details with us for this purpose.
@@ -101,8 +106,10 @@ function PrivacyPolicy() {
         />
         <p>
           Email <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">{CONTACT_EMAIL}</a> and we
-          will respond within a reasonable time. Depending on where you live, you may have additional rights under
-          local privacy laws, and you may be able to complain to your local data protection authority.
+          will respond within a reasonable time. We are based in Australia and aim to handle personal information in line
+          with the Australian Privacy Principles. If you are not satisfied with our response to a privacy concern, you
+          can contact the Office of the Australian Information Commissioner (oaic.gov.au). If you live elsewhere, you
+          may have additional rights under your local privacy laws.
         </p>
       </LegalSection>
 

@@ -29,3 +29,15 @@ used a hardcoded firm list, and the selection was lost when going to the Compare
   Written to match how the site actually works (Trustpilot-only ratings, temporary codes,
   Supabase reviews, TradingView/YouTube/Google embeds). No governing-law/country clause —
   needs the owner's country/business details. Not reviewed by a lawyer.
+
+## 2026-12-04 — Header "Live" badge follows CME futures hours
+The header badge always showed a green "Live". It now shows "Futures Open" (green) or
+"Futures Closed" (red), based on CME Globex hours: Sunday 6pm ET to Friday 5pm ET, closed
+5–6pm ET daily Mon–Thu. Hover shows the reason/reopen time. Exchange holidays not included.
+- `src/lib/sessions.ts`: new `cmeGlobexState()`.
+- `src/components/shared/SessionStatus.tsx`: badge uses it.
+
+## 2026-12-04 — Legal pages: Australian specifics (owner is in Australia)
+- Risk Disclosure: general advice warning; states no AFSL / no personal advice.
+- Privacy: overseas providers note; Australian Privacy Principles + OAIC complaint route.
+- Terms: Australian Consumer Law carve-out; governed by Australian law.

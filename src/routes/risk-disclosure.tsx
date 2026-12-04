@@ -38,6 +38,15 @@ function RiskDisclosure() {
         <p>Consider getting advice from a licensed professional before making trading decisions.</p>
       </LegalSection>
 
+      <LegalSection title="General advice warning (Australia)">
+        <p>
+          Any information on this site is general in nature and has been prepared without considering your objectives,
+          financial situation or needs. Before acting on it, consider whether it is appropriate for you and read any
+          relevant disclosure documents, terms and target market information provided by the firm or product issuer.
+          We do not hold an Australian Financial Services Licence and do not provide personal financial advice.
+        </p>
+      </LegalSection>
+
       <LegalSection title="Risks of futures trading">
         <LegalList
           items={[

@@ -100,7 +100,15 @@ function TermsOfUse() {
           The site is provided "as is" and "as available". To the fullest extent allowed by law, we are not liable for
           any loss or damage arising from your use of the site or from relying on its content, including trading losses,
           evaluation or account fees, discount codes that do not work, or the actions of any prop firm. Nothing in these
-          terms limits any rights you have that cannot be limited under the law that applies to you.
+          terms excludes, restricts or modifies any right or remedy you have under the Australian Consumer Law or any
+          other law that cannot be excluded.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Governing law">
+        <p>
+          These terms are governed by the laws of Australia. Any dispute relating to the site or these terms is subject
+          to the non-exclusive jurisdiction of the courts of Australia.
         </p>
       </LegalSection>
 

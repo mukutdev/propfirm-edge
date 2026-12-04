@@ -81,3 +81,26 @@ export function sessionState(date: Date, s: Session) {
 
   return { isOpen, label: `${isOpen ? "Closes in" : "Opens in"} ${fmtDuration(diff)}` };
 }
+
+/**
+ * CME Globex futures status (equity index, energy, metals etc.).
+ * Trading runs Sunday 6:00pm ET to Friday 5:00pm ET, with a daily
+ * 1-hour maintenance break 5:00–6:00pm ET Monday–Thursday.
+ * Exchange holidays and early closes are not included.
+ */
+export function cmeGlobexState(date: Date): { isOpen: boolean; reason: string } {
+  const { hour, minute, weekday } = zonedParts(date, "America/New_York");
+  const mins = hour * 60 + minute;
+  const OPEN = 18 * 60; // 6:00pm ET
+  const CLOSE = 17 * 60; // 5:00pm ET
+
+  if (weekday === "Sat") return { isOpen: false, reason: "Weekend: reopens Sunday 6:00pm ET" };
+  if (weekday === "Sun") {
+    return mins >= OPEN
+      ? { isOpen: true, reason: "Futures market open (CME Globex)" }
+      : { isOpen: false, reason: "Weekend: reopens Sunday 6:00pm ET" };
+  }
+  if (weekday === "Fri" && mins >= CLOSE) return { isOpen: false, reason: "Weekend: reopens Sunday 6:00pm ET" };
+  if (mins >= CLOSE && mins < OPEN) return { isOpen: false, reason: "Daily break: reopens 6:00pm ET" };
+  return { isOpen: true, reason: "Futures market open (CME Globex)" };
+}
