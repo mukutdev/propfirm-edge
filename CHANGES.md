@@ -54,3 +54,12 @@ Both now use the live count of active firms (same as the stats strip, currently 
 - `src/components/about/Founder.tsx`: social buttons without a real link (Discord, Twitter/X) are hidden.
 - `src/components/home/ComingSoon.tsx`: removed Discord and Twitter/X links (they pointed to generic
   discord.com / twitter.com).
+
+## 2026-12-04 — Home YouTube section shows real Hanuman Trades videos
+All the old content was made up ("Live now", "1,284 watching", "Weekdays 9:15 ET", fake clip
+titles, "Real accounts, real drawdown…"). Same design, now real data:
+- `src/lib/youtube.functions.ts` (new): server function reads the channel's public RSS feed
+  (channel UCA3SOT38UO4iM7vTP5fLk1w, @HanumanTrades), no API key. Returns latest uploads.
+- `src/components/home/YoutubeLive.tsx`: latest video thumbnail + title/date/views; click plays it
+  inline (youtube-nocookie). Next 3 videos listed on the right, click to switch. Subscribe button
+  opens the subscribe prompt. If the feed fails, the player falls back to the channel uploads playlist.
