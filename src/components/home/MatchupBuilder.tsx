@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useQuery } from "@tanstack/react-query";
 import { Scale } from "lucide-react";
-import { reviewFirms } from "@/lib/home-data";
+import { listCompareFirms } from "@/lib/compare.functions";
+import { FirmLogo } from "@/components/shared/FirmBits";
 
 const slots = [0, 1, 2, 3, 4];
 
@@ -16,9 +18,18 @@ function initials(name: string) {
 }
 
 export function MatchupBuilder() {
+  const fetchFirms = useServerFn(listCompareFirms);
+  const { data: firms = [], isPending } = useQuery({
+    queryKey: ["compare-firm-options"],
+    queryFn: () => fetchFirms({ data: { sortKey: "name", dir: "asc" } }),
+  });
+
+  // picked holds firm ids (same ids the Compare page uses)
   const [picked, setPicked] = useState<string[]>(["", "", "", "", ""]);
   const selected = picked.filter(Boolean);
+  const selectedFirms = selected.map((id) => firms.find((f) => f.id === id)).filter(Boolean) as typeof firms;
   const ready = selected.length >= 2;
+  const matchupHref = `/compare?firms=${selected.join(",")}#custom-compare`;
 
   const set = (i: number, value: string) =>
     setPicked((prev) => prev.map((p, idx) => (idx === i ? value : p)));
@@ -38,6 +49,7 @@ export function MatchupBuilder() {
         <div className="mt-6 grid grid-cols-2 md:grid-cols-5 gap-3">
           {slots.map((i) => {
             const value = picked[i];
+            const firm = firms.find((f) => f.id === value);
             return (
               <label
                 key={i}
@@ -45,28 +57,31 @@ export function MatchupBuilder() {
                   value ? "border-[#7c3aed]" : "border-[#2a2a2a]"
                 } ${i === 4 ? "col-span-2 md:col-span-1" : ""}`}
               >
-                <span
-                  className={`grid h-7 w-7 shrink-0 place-items-center rounded-md text-[10px] font-bold ${
-                    value ? "bg-gradient-brand text-white" : "bg-[#1c1c1c] text-[#555]"
-                  }`}
-                >
-                  {value ? initials(value) : i + 1}
-                </span>
+                {firm ? (
+                  <FirmLogo firm={firm} size={28} />
+                ) : (
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-[#1c1c1c] text-[10px] font-bold text-[#555]">
+                    {i + 1}
+                  </span>
+                )}
                 <span className="min-w-0 flex-1 truncate text-[11px] text-white/85">
-                  {value || `Select firm ${i + 1}`}
+                  {firm?.name || (isPending ? "Loading…" : `Select firm ${i + 1}`)}
                 </span>
                 <select
                   value={value}
                   aria-label={`Select firm ${i + 1}`}
                   onChange={(e) => set(i, e.target.value)}
-                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                  style={{ colorScheme: "dark" }}
+                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0 bg-[#141414] text-white"
                 >
-                  <option value="">Select firm {i + 1}</option>
-                  {reviewFirms.map((f) => (
-                    <option key={f.name} value={f.name}>
-                      {f.name}
-                    </option>
-                  ))}
+                  <option value="" className="bg-[#141414] text-white">Select firm {i + 1}</option>
+                  {firms
+                    .filter((f) => f.id === value || !picked.includes(f.id))
+                    .map((f) => (
+                      <option key={f.id} value={f.id} className="bg-[#141414] text-white">
+                        {f.name}
+                      </option>
+                    ))}
                 </select>
               </label>
             );
@@ -75,9 +90,9 @@ export function MatchupBuilder() {
 
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
           {ready ? (
-            <Link to="/compare" hash="custom-compare" className="btn-gradient glow-pulse">
+            <a href={matchupHref} className="btn-gradient glow-pulse">
               Build My Matchup →
-            </Link>
+            </a>
           ) : (
             <span
               aria-disabled="true"
@@ -89,13 +104,13 @@ export function MatchupBuilder() {
 
           <div className="flex items-center gap-2">
             <div className="flex -space-x-2">
-              {selected.map((name) => (
+              {selectedFirms.map((f) => (
                 <span
-                  key={name}
-                  title={name}
-                  className="grid h-7 w-7 place-items-center rounded-full border border-[#141414] bg-gradient-brand text-[9px] font-bold text-white"
+                  key={f.id}
+                  title={f.name}
+                  className="grid h-7 w-7 place-items-center overflow-hidden rounded-full border border-[#2a2a2a] bg-[#0f0f0f] text-[9px] font-bold text-white"
                 >
-                  {initials(name)}
+                  {f.logo ? <img src={f.logo} alt="" className="h-4 w-4 object-contain" /> : initials(f.name)}
                 </span>
               ))}
             </div>

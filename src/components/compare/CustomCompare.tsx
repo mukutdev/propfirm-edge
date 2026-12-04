@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
@@ -36,6 +36,25 @@ export function CustomCompare() {
     queryFn: () => fetchByIds({ data: { ids: built! } }),
     enabled: !!built && built.length >= 2,
   });
+
+  // Preselect firms passed from the home page builder: /compare?firms=id1,id2#custom-compare
+  const [prefilled, setPrefilled] = useState(false);
+  useEffect(() => {
+    if (prefilled || isPending || typeof window === "undefined") return;
+    setPrefilled(true);
+    const ids = (new URLSearchParams(window.location.search).get("firms") ?? "")
+      .split(",")
+      .filter((id) => firms.some((f) => f.id === id))
+      .slice(0, 5);
+    if (ids.length === 0) return;
+    setSelected([...ids, "", "", "", "", ""].slice(0, 5));
+    if (ids.length >= 2) {
+      setBuilt(ids);
+      requestAnimationFrame(() =>
+        document.getElementById("custom-compare-results")?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      );
+    }
+  }, [firms, isPending, prefilled]);
 
   const chosenIds = selected.filter(Boolean);
   const preview = chosenIds
@@ -87,9 +106,10 @@ export function CustomCompare() {
                       <select
                         value={selected[i]}
                         onChange={(e) => updateSlot(i, e.target.value)}
+                        style={{ colorScheme: "dark" }}
                         className="w-full min-h-[44px] bg-transparent text-sm text-white focus:outline-none"
                       >
-                        <option value="">{isPending ? "Loading…" : "Select firm"}</option>
+                        <option value="" className="bg-[#141414]">{isPending ? "Loading…" : "Select firm"}</option>
                         {firms
                           .filter((f) => f.id === selected[i] || !selected.includes(f.id))
                           .map((f) => (

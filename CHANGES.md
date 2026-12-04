@@ -11,3 +11,13 @@ made it look like those were the only markets each firm allows.
 - `src/components/firm/FirmReview.tsx`: removed the "Instruments" stat tile and the
   "Supported Instruments" block; section renamed to "Trading Platforms"; stats grid set to 5 columns on desktop.
 - Data in Supabase is untouched (instrument fields still exist, just not displayed).
+
+## 2026-12-04 — Fix home page "Build Your Own Comparison" dropdowns
+The firm dropdowns opened as a blank white list (white text on the browser's white menu),
+used a hardcoded firm list, and the selection was lost when going to the Compare page.
+- `src/components/home/MatchupBuilder.tsx`: dark dropdown menu (`colorScheme: dark`, dark option
+  background); firms now come from live Supabase data (same as Compare), with real logos;
+  a firm already picked is hidden from the other slots; "Build My Matchup" goes to
+  `/compare?firms=<ids>#custom-compare`.
+- `src/components/compare/CustomCompare.tsx`: reads `?firms=` on load, preselects those firms
+  and builds the matchup automatically; its dropdowns also get the dark menu.
