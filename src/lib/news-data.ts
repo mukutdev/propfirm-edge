@@ -182,12 +182,6 @@ export const trendingNews: { title: string; category: NewsCategory; reads: strin
   { title: "Best prop firms for swing traders in 2026", category: "Prop Firms", reads: "5.5K reads" },
 ];
 
-export const marketSnapshot: { ticker: string; price: string; change: string; up: boolean }[] = [
-  { ticker: "NQ", price: "22,512.25", change: "+0.45%", up: true },
-  { ticker: "ES", price: "5,872.50", change: "-0.12%", up: false },
-  { ticker: "GC", price: "2,684.10", change: "+0.78%", up: true },
-  { ticker: "CL", price: "72.34", change: "-1.20%", up: false },
-];
 
 export const newsCategories: ("All" | NewsCategory)[] = [
   "All",

@@ -85,3 +85,11 @@ The firm name and logo on cards now link to the firm page (codes, key facts, off
 - `src/components/reviews/ReviewsDirectory.tsx` (grid + list cards)
 - `src/components/home/ComparisonTable.tsx` (home top-3 cards)
 - `src/components/coupons/CouponsDirectory.tsx` + `src/lib/coupons.functions.ts` (loads trustpilot_url)
+
+## 2026-12-12 — News "Quick Market Snapshot" is now live
+The four prices (NQ 22,512.25 etc.) were hardcoded and never updated. Replaced with a TradingView
+market-quotes widget (real-time ticking). Free widgets can't show CME futures (licensing), so it shows
+FOREXCOM:NSXUSD (Nasdaq 100), FOREXCOM:SPXUSD (S&P 500), OANDA:XAUUSD (gold spot), TVC:USOIL (WTI),
+labelled "tracks NQ/ES/GC/CL" with a note that they differ slightly from futures prices.
+- `src/components/news/NewsSidebar.tsx`, `src/components/home/TradingViewWidget.tsx` (adds market-quotes type),
+  `src/lib/news-data.ts` (removed hardcoded `marketSnapshot`).

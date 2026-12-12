@@ -1,4 +1,30 @@
-import { trendingNews, marketSnapshot } from "@/lib/news-data";
+import { trendingNews } from "@/lib/news-data";
+import { TradingViewWidget } from "@/components/home/TradingViewWidget";
+
+/*
+ * Live quotes via TradingView. Free widgets cannot show real-time CME futures
+ * (exchange licensing), so these are real-time index CFD / spot prices that
+ * track NQ, ES, GC and CL. They will differ slightly from the futures price.
+ */
+const SNAPSHOT_CONFIG = {
+  width: "100%",
+  height: 300,
+  symbolsGroups: [
+    {
+      name: "Markets",
+      symbols: [
+        { name: "FOREXCOM:NSXUSD", displayName: "Nasdaq 100 (tracks NQ)" },
+        { name: "FOREXCOM:SPXUSD", displayName: "S&P 500 (tracks ES)" },
+        { name: "OANDA:XAUUSD", displayName: "Gold spot (tracks GC)" },
+        { name: "TVC:USOIL", displayName: "WTI Crude (tracks CL)" },
+      ],
+    },
+  ],
+  showSymbolLogo: true,
+  isTransparent: true,
+  colorTheme: "dark",
+  locale: "en",
+};
 
 export function NewsSidebar() {
   return (
@@ -27,18 +53,8 @@ export function NewsSidebar() {
 
       <div className="rounded-xl border border-[#222] bg-[#141414] p-5">
         <h3 className="mb-4 font-display text-lg font-bold text-white">Quick Market Snapshot</h3>
-        <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
-          {marketSnapshot.map((m) => (
-            <div key={m.ticker} className="flex items-center justify-between rounded-lg border border-[#1f1f1f] bg-[#0c0c0c] px-3 py-2">
-              <span className="font-display font-bold text-white">{m.ticker}</span>
-              <span className="font-mono text-sm text-muted-foreground">{m.price}</span>
-              <span className={"font-mono text-xs font-semibold " + (m.up ? "text-emerald-400" : "text-red-400")}>
-                {m.change} {m.up ? "▲" : "▼"}
-              </span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-3 text-[11px] text-muted-foreground">Data for reference only. Not financial advice.</p>
+        <TradingViewWidget type="market-quotes" config={SNAPSHOT_CONFIG} height={300} />
+        <p className="mt-3 text-[11px] text-muted-foreground">Live index &amp; spot prices from TradingView. These track the futures but are not CME futures prices, so they will differ slightly. For reference only, not financial advice.</p>
       </div>
     </aside>
   );
