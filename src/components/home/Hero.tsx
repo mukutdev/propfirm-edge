@@ -7,10 +7,10 @@ const heroOverviewTabs = [
   {
     title: "Markets",
     symbols: [
-      { s: "NASDAQ:QQQ", d: "Nasdaq Proxy" },
-      { s: "AMEX:SPY", d: "S&P 500 Proxy" },
-      { s: "AMEX:GLD", d: "Gold Proxy" },
-      { s: "AMEX:USO", d: "Crude Oil Proxy" },
+      { s: "FOREXCOM:NSXUSD", d: "Nasdaq 100 (tracks NQ)" },
+      { s: "FOREXCOM:SPXUSD", d: "S&P 500 (tracks ES)" },
+      { s: "OANDA:XAUUSD", d: "Gold spot (tracks GC)" },
+      { s: "TVC:USOIL", d: "WTI Crude (tracks CL)" },
     ],
     originalTitle: "Markets",
   },
@@ -67,7 +67,7 @@ export function Hero() {
           />
         </div>
         <p className="mt-2 text-[11px] text-white/35">
-          Futures shown via correlated ETF proxies (free data tier).
+          Live index & spot prices from TradingView. These track the futures but are not CME futures prices, so they will differ slightly.
         </p>
 
 

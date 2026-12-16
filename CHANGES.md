@@ -93,3 +93,7 @@ FOREXCOM:NSXUSD (Nasdaq 100), FOREXCOM:SPXUSD (S&P 500), OANDA:XAUUSD (gold spot
 labelled "tracks NQ/ES/GC/CL" with a note that they differ slightly from futures prices.
 - `src/components/news/NewsSidebar.tsx`, `src/components/home/TradingViewWidget.tsx` (adds market-quotes type),
   `src/lib/news-data.ts` (removed hardcoded `marketSnapshot`).
+
+## 2026-12-16 — Home hero market widget matches the News snapshot
+Hero showed ETF proxies (QQQ/SPY/GLD/USO). Now uses the same symbols as the News "Quick Market Snapshot" (FOREXCOM:NSXUSD, FOREXCOM:SPXUSD, OANDA:XAUUSD, TVC:USOIL) with the same "tracks NQ/ES/GC/CL" labels and caption.
+- `src/components/home/Hero.tsx`
